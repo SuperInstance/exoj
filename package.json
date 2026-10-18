@@ -1,6 +1,6 @@
 {
   "name": "@superinstance/exoj",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "ExoJ core: cells on a hex lattice carrying soft gamma/eta/Delta amplitudes, JEV soft deformations, and content-addressed (sha256-chained) proof objects. Quilt is the projection.",
   "main": "./core.mjs",
@@ -35,6 +35,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/SuperInstance/exoj"
+    "url": "git+https://github.com/SuperInstance/exoj.git"
+  },
+  "homepage": "https://github.com/SuperInstance/exoj#readme",
+  "bugs": {
+    "url": "https://github.com/SuperInstance/exoj/issues"
   }
 }
