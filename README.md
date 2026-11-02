@@ -127,6 +127,8 @@ An agent works *outside* its own forward pass on a live quilt projection of a pa
 4. **Observer interface** — agent attends, deforms, optionally observes, can request a first-person projection.  
 5. **Audit** — every deformation is content-addressed; the field itself is the objective proof object.
 
+Load-bearing parts of the charter: identity fragments (I_c) ride in every cell and merge by inclusion only. The refusal policy is not error handling — a deformation that cannot prove conservation or fragment legality is refused as a first-class outcome, and the refusal is itself part of the record.
+
 ### Simulation just run
 
 - 14 soft deformations across multiple backends.  
