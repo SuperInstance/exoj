@@ -1,5 +1,40 @@
 # exoj
 
+**ExoJ: external vectorized scratch-paper.** A hex field of cells that an agent
+writes soft updates into, where looking is a separate, recorded act and every
+change is sha256-chained.
+
+**What runs:** the field ([core.mjs](core.mjs)), its tests, the unit-table GAN in
+[gan/](gan/) and the Atlas Kit ([atlas.mjs](atlas.mjs)). Node 22, no
+dependencies.
+
+```bash
+git clone https://github.com/SuperInstance/exoj.git
+cd exoj
+node smoke.mjs
+npm test
+node tools/spec_gate.mjs
+node atlas.mjs verify
+```
+
+**What is a sketch:** the four "JEV backends" (classical, JEPA-style,
+quantum-inspired, cellular-LLM) are seeded random generators with different
+shapes ([experiments/jev_backends.mjs](experiments/jev_backends.mjs)); no JEPA,
+quantum or language model sits behind them. A live oracle is optional
+([live.mjs](live.mjs), needs a key). `prob_open` is bookkeeping, the mean of a
+per-cell number that observing sets to zero, not a quantum or calibrated
+probability.
+
+**What is an essay:** the charter below, kept verbatim. Its category theory is a
+proposal; nothing here proves it, and no code builds these functors. As written,
+the Kan extension in §4 does not type-check (a right Kan extension of the identity
+along `O_o : Field → Set` would be a functor `Set → Field`, not `1 → Field`). I
+could not find a published source for the "Hermit-Crab paper" or `CSPersist`.
+The code listing and `/home/workdir` paths further down belong to the original
+Python draft; the running code is the JavaScript above.
+
+---------------
+
 > Spawned by the fleet seedbox. The seed below is the charter of record —
 > it is versioned in this repo's first commit and never edited afterward.
 > Every experiment here must carry its decision rules as receipts dated
