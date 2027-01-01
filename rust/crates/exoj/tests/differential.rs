@@ -579,6 +579,22 @@ fn field_scenarios() {
             .as_f64()
             .unwrap();
         feq(d_own, d_js, "roundtrip Δ");
+        // §6.1 canonicalize: the golden pins the WALL-STRIPPED shell bytes
+        // (JS save() stamps fresh Date.now() into observers[*].wall, so raw
+        // shell bytes are not re-producible across runs — witnessed locally:
+        // 6dc4e845 vs 884347ca on the SAME node). Rust's Deterministic writer
+        // must reproduce the stripped serialization byte-for-byte.
+        let stripped = f.save_json(exoj_core::WallPolicy::Deterministic);
+        assert_eq!(
+            sha256_hex(stripped.as_bytes()),
+            s.get("shell_stripped_sha").unwrap().as_str().unwrap(),
+            "save_load wall-stripped shell bytes"
+        );
+        assert_eq!(
+            stripped.chars().count(),
+            s.get("shell_stripped_bytes").unwrap().as_f64().unwrap() as usize,
+            "save_load wall-stripped shell length"
+        );
     }
 }
 

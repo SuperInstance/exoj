@@ -27,12 +27,19 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          # pinned to the goldens GENERATOR's major (Thor, v24.22.2). Receipt:
+          # goldens VALUES regenerate byte-identical between node v22.23.4 and
+          # v24.22.2 on this box; the generator-version string itself lives in
+          # rust/goldens/PROVENANCE.json, which the drift diff below EXCLUDES
+          # (provenance is metadata, not compared identity).
+          node-version: 24
       - run: node --test lab/gan.test.mjs lab/live-fallback.test.mjs lab/readme-pin.test.mjs
       - run: node experiments/smoke_exoj.mjs
       - run: node tools/spec_gate.mjs
       - run: node rust/tools/extract_goldens.mjs
-      - run: git diff --exit-code rust/goldens
+      # drift gate: every goldens FILE must regenerate byte-identically;
+      # PROVENANCE.json (runner-dependent strings) is the only exclusion
+      - run: git diff --exit-code -- rust/goldens ':(exclude)rust/goldens/PROVENANCE.json'
   msrv-stable:
     runs-on: ubuntu-24.04
     defaults:

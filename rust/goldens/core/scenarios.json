@@ -265,8 +265,8 @@
     "label": "save_load",
     "tip": "1c5e04edb6fcb3d9c41d9e1b8c19f289c2a7e4511f53afc848a7b3a8f102560e",
     "roundtrip_ok": true,
-    "shell_sha": "6dc4e8451f96c90567e3e04897179af5bd9b2912c7a9171f6fce1b646c24d6d4",
-    "shell_bytes": 10511,
+    "shell_stripped_sha": "c762cda336ec5a49d05aef006c5f73cc89e26e16a19b3530250be5e7fbf58a34",
+    "shell_stripped_bytes": 10453,
     "sense": {
       "γ": 0.17,
       "η": 0.8300000000000002,

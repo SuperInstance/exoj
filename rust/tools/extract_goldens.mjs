@@ -44,8 +44,7 @@ const numVecs = [
   0.9999999999999999, 1 - Number.EPSILON / 4, 1e100, 1e-100, 3.141592653589793, 2.718281828459045,
 ];
 w('canon/js_number.json', {
-  note: 'input = IEEE-754 binary64 bit pattern (big-endian hex); expected = Node JSON.stringify(x) (≡ Number::toString for finite x)',
-  node: process.version,
+  note: 'input = IEEE-754 binary64 bit pattern (big-endian hex); expected = Node JSON.stringify(x) (≡ Number::toString for finite x). Generator provenance lives in PROVENANCE.json (excluded from the CI drift diff) — values are IEEE-stable across Node 22/24, receipted.',
   vectors: numVecs.map((x) => ({ bits: f64bits(x), repr: String(x), out: JSON.stringify(x) })),
 });
 
@@ -163,9 +162,17 @@ const scen = [];
   f.save(tmp);
   const g = ExoJ.load(tmp);
   const rt = g.verifyChain().ok && g.sense().active === 6;
+  // QB6 §6.1 canonicalize ruling: f.save() stamps Date.now() into
+  // observers[*].wall — raw shell bytes are NOT re-producible across runs
+  // (witnessed: two same-machine runs differed 6dc4e845 vs 884347ca).
+  // The golden therefore pins the WALL-STRIPPED shell bytes, exactly the
+  // atlas ruling; the Rust gate reproduces those bytes (save_json(Deterministic)).
   const bytes = readFileSync(tmp, 'utf8');
+  const st = JSON.parse(bytes);
+  for (const k of Object.keys(st.observers)) delete st.observers[k].wall;
+  const strippedShell = JSON.stringify(st, null, 2);
   rmSync(tmp);
-  scen.push({ label: 'save_load', tip: f.chain_tip, roundtrip_ok: rt, shell_sha: sha256Hex(bytes), shell_bytes: bytes.length, sense: JSON.parse(JSON.stringify(f.sense())) });
+  scen.push({ label: 'save_load', tip: f.chain_tip, roundtrip_ok: rt, shell_stripped_sha: sha256Hex(strippedShell), shell_stripped_bytes: strippedShell.length, sense: JSON.parse(JSON.stringify(f.sense())) });
 }
 w('core/scenarios.json', scen);
 
@@ -343,6 +350,12 @@ w('spec/spec_gate.json', {
   spec_sha: JSON.parse(readFileSync(join(ROOT, 'spec/spec_sha.json'), 'utf8')).spec_sha,
   live_sha: sha256Hex(readFileSync(join(ROOT, 'spec/SPEC.md'))),
   spec_bytes: readFileSync(join(ROOT, 'spec/SPEC.md')).length,
+});
+
+w('PROVENANCE.json', {
+  note: 'generator provenance — intentionally EXCLUDED from the conformance-live git-diff pathspec (node major versions produce byte-identical goldens; receipted on Thor with v22.23.4 and v24.22.2). Values gate on the goldens files themselves.',
+  generator_node: process.version,
+  oracle_pin: 'cf5a17b0dd2f39be7dd2ccd76889911fd55584a6',
 });
 
 console.log('GOLDENS OK ->', OUT);

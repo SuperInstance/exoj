@@ -1,6 +1,5 @@
 {
-  "note": "input = IEEE-754 binary64 bit pattern (big-endian hex); expected = Node JSON.stringify(x) (≡ Number::toString for finite x)",
-  "node": "v24.22.2",
+  "note": "input = IEEE-754 binary64 bit pattern (big-endian hex); expected = Node JSON.stringify(x) (≡ Number::toString for finite x). Generator provenance lives in PROVENANCE.json (excluded from the CI drift diff) — values are IEEE-stable across Node 22/24, receipted.",
   "vectors": [
     {
       "bits": "8000000000000000",
