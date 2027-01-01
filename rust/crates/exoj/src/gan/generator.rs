@@ -77,8 +77,8 @@ pub fn step(table: &UnitTable, seed: &str, nonce: &str) -> StepOut {
     let (ai, di) = argmin_densest(rows);
     let densest = &rows[di];
     let mut n2 = 0.0;
-    for j in 0..densest.vec.len() {
-        n2 += densest.vec[j] * densest.vec[j];
+    for x in densest.vec.iter() {
+        n2 += *x * *x;
     }
     let dn = n2.sqrt();
     let dir: Vec<f64> = if dn > 0.0 {
