@@ -1,6 +1,6 @@
 [package]
 name = "exoj"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2021"
 rust-version = "1.75"
 license = "MIT"
@@ -14,4 +14,4 @@ categories = ["algorithms", "data-structures", "cryptography"]
 exclude = ["tests/differential.rs"]
 
 [dependencies]
-exoj-core = { path = "../exoj-core", version = "0.1.0" }
+exoj-core = { path = "../exoj-core", version = "0.1.1" }
