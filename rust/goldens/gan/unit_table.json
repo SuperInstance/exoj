@@ -1,0 +1,300 @@
+{
+  "note": "8x16 seeded table; hash uses r6 (floor(x*1e6)/1e6) + (-0 -> 0); snapshot = UTBL1 BE bytes dialect",
+  "ids": [
+    "u00",
+    "u01",
+    "u02",
+    "u03",
+    "u04",
+    "u05",
+    "u06",
+    "u07"
+  ],
+  "W": 16,
+  "hash": "1711837111d6e75eb4bc9da528acbf385836c576d9925b3165c2da666ee59095",
+  "masses": [
+    "1.88",
+    "3.07",
+    "4.26",
+    "5.45",
+    "2.12",
+    "3.31",
+    "4.5",
+    "5.69"
+  ],
+  "default_mass_seed": [
+    "1.88",
+    "3.07",
+    "4.26",
+    "5.45",
+    "2.12",
+    "3.31",
+    "4.5",
+    "5.69"
+  ],
+  "vec_bits": [
+    [
+      "bfc9862296000000",
+      "bfc8862103000000",
+      "bfcb8625bc000000",
+      "bfca862429000000",
+      "bfcd8628e2000000",
+      "bfcc86274f000000",
+      "bfcf862c08000000",
+      "bfce862a75000000",
+      "bfd0c31797000000",
+      "bfd04316cd800000",
+      "3fd8ecde5b800000",
+      "3fd86cdd92000000",
+      "3fd9ecdfee800000",
+      "3fd96cdf25000000",
+      "3fd6ecdb35800000",
+      "3fd66cda6c000000"
+    ],
+    [
+      "3fe95e36d5400000",
+      "3fe91e3670800000",
+      "3fe8de360bc00000",
+      "3fe89e35a7000000",
+      "3fe85e3542400000",
+      "3fe81e34dd800000",
+      "3fe7de3478c00000",
+      "3fe79e3414000000",
+      "3feb5e39fb400000",
+      "3feb1e3996800000",
+      "3fcc3f17f6000000",
+      "3fcd3f1989000000",
+      "3fca3f14d0000000",
+      "3fcb3f1663000000",
+      "3fd01f8f21000000",
+      "3fd09f8fea800000"
+    ],
+    [
+      "3fe907c88d000000",
+      "3fe947c8f1c00000",
+      "3fe987c956800000",
+      "3fe9c7c9bb400000",
+      "3fe807c6fa000000",
+      "3fe847c75ec00000",
+      "3fe887c7c3800000",
+      "3fe8c7c828400000",
+      "3fe707c567000000",
+      "3fe747c5cbc00000",
+      "3fd382ceea800000",
+      "3fd302ce21000000",
+      "3fd282cd57800000",
+      "3fd202cc8e000000",
+      "3fd182cbc4800000",
+      "3fd102cafb000000"
+    ],
+    [
+      "3f8f02d2f0000000",
+      "3f7e057380000000",
+      "3f9f8182a8000000",
+      "3f97817610000000",
+      "bf907ec8e8000000",
+      "bf987ed580000000",
+      "bf3fabee00000000",
+      "bf80fd78a0000000",
+      "3fb3e0738e000000",
+      "3fb1e07068000000",
+      "3fd30a5fe2000000",
+      "3fd38a60ab800000",
+      "3fd40a6175000000",
+      "3fd48a623e800000",
+      "3fd10a5cbc000000",
+      "3fd18a5d85800000"
+    ],
+    [
+      "3fdac9aeaf000000",
+      "3fdb49af78800000",
+      "3fd9c9ad1c000000",
+      "3fda49ade5800000",
+      "3fdcc9b1d5000000",
+      "3fdd49b29e800000",
+      "3fdbc9b042000000",
+      "3fdc49b10b800000",
+      "3fd6c9a863000000",
+      "3fd749a92c800000",
+      "bfe540758b400000",
+      "bfe58075f0000000",
+      "bfe4c074c1c00000",
+      "bfe5007526800000",
+      "bfe44073f8400000",
+      "bfe480745d000000"
+    ],
+    [
+      "bfee89c7adc00000",
+      "bfeec9c812800000",
+      "bfef09c877400000",
+      "bfef49c8dc000000",
+      "bfed89c61ac00000",
+      "bfedc9c67f800000",
+      "bfee09c6e4400000",
+      "bfee49c749000000",
+      "bfec89c487c00000",
+      "bfecc9c4ec800000",
+      "bfe6260803800000",
+      "bfe5e6079ec00000",
+      "bfe6a608cd000000",
+      "bfe6660868400000",
+      "bfe7260996800000",
+      "bfe6e60931c00000"
+    ],
+    [
+      "bfee419bb6000000",
+      "bfee019b51400000",
+      "bfedc19aec800000",
+      "bfed819a87c00000",
+      "bfed419a23000000",
+      "bfed0199be400000",
+      "bfecc19959800000",
+      "bfec8198f4c00000",
+      "3fefbe6124000000",
+      "3feffe6188c00000",
+      "bfe9c793cbc00000",
+      "bfea079430800000",
+      "bfea479495400000",
+      "bfea8794fa000000",
+      "bfe8c79238c00000",
+      "bfe907929d800000"
+    ],
+    [
+      "3fd1281991800000",
+      "3fd0a818c8000000",
+      "3fd2281b24800000",
+      "3fd1a81a5b000000",
+      "3fd3281cb7800000",
+      "3fd2a81bee000000",
+      "3fd4281e4a800000",
+      "3fd3a81d81000000",
+      "3fd5281fdd800000",
+      "3fd4a81f14000000",
+      "3fc13e1ee0000000",
+      "3fc23e2073000000",
+      "3fc33e2206000000",
+      "3fc43e2399000000",
+      "3fc53e252c000000",
+      "3fc63e26bf000000"
+    ]
+  ],
+  "snapshot_sha": "af78169ac1673bce1e799de8a04d280e94c4e6471749630f9351ad7b279d7c33",
+  "snapshot_len": 1157,
+  "proximity_self": "1",
+  "proximity_half": "0.5",
+  "dispersion": "3.0265957446808516",
+  "total_mass": "30.28",
+  "drift_hashes": {
+    "argmin-reparent": "cbb01d3d42df61278a13fd99ea29aa385e07a962afe2f3ad0ceff620221b30c2",
+    "mass-flood": "153167c6cf08c2f039481ca7d1aa037b31ae240bdaf3cfea2e3ed5498a2275f6",
+    "row-split": "5097bdb920533e4f38cc99e9f23e660f7c05a4cf39f2d6ecb007a465a28f1754",
+    "row-merge": "b4c314826871b239ce610d0d7aa3451c7008b35ab00985f6c9b0e858c1bac4cb",
+    "band-rotate": "177b0f12c3dded223fa9d74b430d42090c93c9bf7bd091482bd647d7c64bb401",
+    "floor-lift": "14dcf155b67cc984c2812b886649ba23b70f9f1de32282846de6dee3d6a50d98",
+    "entropy-dam": "fe7787f01fdab04c28900ead3fd71c7780f0c175287d9c9ded8ff39d0747a84a",
+    "mirror-fold": "4fef8d8733786dfbb517fe96c23709f0c08cd661d1563967c38990fd7d80c39e",
+    "spring-cut": "51d75f8a6578a409003028bd28012a5f6dfec0187880223f95df53cc7b963146",
+    "phase-nudge": "c17cb86dd4a02379b9946484ffe41ea5152da010f4adcb7a0b87bcb05e0008e1",
+    "border-widen": "bfd37848f84a22465e2cf0dd5b712024045ab460d59b4aadcfdfa708cc496d4b",
+    "core-hollow": "e79b8f9007ad52eb3336f9d47b396c8d00c7fa3a8170d4e611f341a00420496b",
+    "lattice-shear": "079907b353e9bf421def5901ffddfab9422d4e6b6312a42640c5c76f29723592",
+    "weight-fast": "178f18c53094987f0c68d3eea9edf89019d191b17e8752036fd50c8ed68ad925",
+    "weight-slow": "c162f000a80f7d32378090e67caea8e450b5924f13f60865ae76d3afb4253f82",
+    "shallow-till": "be3e87c39c63ec3f1923f95a83bc5fc6bf82c4d5284669e86dc3dfc3e7372cca",
+    "deep-till": "fc66e942263fba75724ab400f641257301b982f5e9f569cc0852278215f2d058",
+    "reverse-mass": "e3ab4ab6e3bb7b56d0d1614b3a2a57a158fa6e6b928fbe68225d32c52a1c152c",
+    "prune-tail": "098d0331241383848af56b2312bf2bf395aa116134d307c6168867b0b952f38a",
+    "head-graft": "1711837111d6e75eb4bc9da528acbf385836c576d9925b3165c2da666ee59095"
+  },
+  "rolls": {
+    "lag:step-0": {
+      "roll": 19,
+      "raw": "917c3950fe92240600b44474892c84f5767ba0e1432f3130df961ec4556258f7"
+    },
+    "deadlock:step-3": {
+      "roll": 11,
+      "raw": "2c427bad60f510f2d6695784d488be0ce320d2e255771290a2fbda87ac12b1c4"
+    },
+    "demo-die": {
+      "roll": 6,
+      "raw": "19e3c2588f8b056d7b49a6e8b47bcbd6f8b571c368ef2400499fdc9b8b5de12c"
+    },
+    "x": {
+      "roll": 11,
+      "raw": "39e26e5ab21d6cb66108206503a9d1bf435ca9d9ba49e2a199d97999bc1710a0"
+    }
+  },
+  "steps": {
+    "clamp": {
+      "hash": "41103294708209facb92585696842aae9c38519229e4482252f63625292988c9",
+      "touched": [
+        "u00",
+        "u01"
+      ]
+    },
+    "integration-0": {
+      "hash": "22ebbf7ff06ceb4a3261b4cdf0a6115e13377748a02e2bdcc32f43b567e7fe84",
+      "touched": [
+        "u00"
+      ]
+    }
+  },
+  "run_default_8": {
+    "hash": "c178bc0add828751accc7f40265714b023e466792b990d6fd3e39e7ca1cbd614",
+    "steps": 8,
+    "converged": true
+  },
+  "run_slow_6": {
+    "hash": "0118a43eee64127629358fb2ed63873e6338ce1451d3bb293095fbdf11e00ced",
+    "die": [
+      {
+        "reason": "lag",
+        "nonce": "step-0",
+        "roll": 19,
+        "raw": "917c3950fe92240600b44474892c84f5767ba0e1432f3130df961ec4556258f7",
+        "drift": "prune-tail",
+        "lagMs": 10
+      },
+      {
+        "reason": "lag",
+        "nonce": "step-1",
+        "roll": 19,
+        "raw": "1ec46fcadc90a23af519cd069f33200c8a685dd2beaf3424e7e340375698da9f",
+        "drift": "prune-tail",
+        "lagMs": 10
+      },
+      {
+        "reason": "lag",
+        "nonce": "step-2",
+        "roll": 6,
+        "raw": "5c5d887e2143091d1305a1345d41614029c5ad809bd331f2d07896a65b6f791e",
+        "drift": "floor-lift",
+        "lagMs": 10
+      },
+      {
+        "reason": "lag",
+        "nonce": "step-3",
+        "roll": 20,
+        "raw": "79f253a5c5ab7acb6f147e680c2b02196d4f136a1433be2cc7ef51905d506876",
+        "drift": "head-graft",
+        "lagMs": 10
+      },
+      {
+        "reason": "lag",
+        "nonce": "step-4",
+        "roll": 17,
+        "raw": "aa7e881ff6c69c5850ee47b4a29910f3ff534f5b28cca3378258bde1210cc298",
+        "drift": "deep-till",
+        "lagMs": 10
+      },
+      {
+        "reason": "lag",
+        "nonce": "step-5",
+        "roll": 1,
+        "raw": "ab8cc2e208510d9834fa8c7e184e53c03e8af6af84ef0043c1fea0c0951aa432",
+        "drift": "argmin-reparent",
+        "lagMs": 10
+      }
+    ]
+  }
+}

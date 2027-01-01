@@ -1,0 +1,50 @@
+{
+  "note": "canonicalJSON output + sha256 over it; key sort is UTF-16 code-unit order (Object.keys().sort())",
+  "vectors": [
+    {
+      "src": "{\"b\":1,\"a\":[2,3],\"c\":{\"z\":1,\"y\":{\"n\":null}}}",
+      "canon": "{\"a\":[2,3],\"b\":1,\"c\":{\"y\":{\"n\":null},\"z\":1}}",
+      "sha": "192c11b0ca1d0fd1501575dcbfe47bb791792e97b7c2a83684246b299588f791"
+    },
+    {
+      "src": "{\"0\":\"digit\",\"γ\":0.5,\"eta\":1,\"Δ\":0.5,\"z-mixed\":\"x\",\"A\":\"upper\",\"a\":\"lower\",\"_\":\"under\"}",
+      "canon": "{\"0\":\"digit\",\"A\":\"upper\",\"_\":\"under\",\"a\":\"lower\",\"eta\":1,\"z-mixed\":\"x\",\"Δ\":0.5,\"γ\":0.5}",
+      "sha": "4b07dc5257225d634812791e2e72feabebc0eb8ebdb29a7724a03753487edbc6"
+    },
+    {
+      "src": "{}",
+      "canon": "{}",
+      "sha": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "src": "[]",
+      "canon": "[]",
+      "sha": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "src": "[1,[2,[3,{}]],\"x\",null,true,false]",
+      "canon": "[1,[2,[3,{}]],\"x\",null,true,false]",
+      "sha": "657ac466994958130bac4fbd7699d9ec204199c5fc71cb7b5b0942f9b042e3ba"
+    },
+    {
+      "src": "{\"s\":\"quote\\\\\\\"back\\u0000null\\u0001ctrl ls ps\",\"empty\":\"\",\"uni\":\"γδΩ\"}",
+      "canon": "{\"empty\":\"\",\"s\":\"quote\\\\\\\"back\\u0000null\\u0001ctrl ls ps\",\"uni\":\"γδΩ\"}",
+      "sha": "56ea6a185ef7b3ad6df43a1642dae80e9a1bc0172d2e1dc688b94243c4a1deb9"
+    },
+    {
+      "src": "{\"neg0\":0,\"big\":1e+21,\"small\":1e-7,\"frac\":0.30000000000000004,\"int\":42,\"huge\":9007199254740992}",
+      "canon": "{\"big\":1e+21,\"frac\":0.30000000000000004,\"huge\":9007199254740992,\"int\":42,\"neg0\":0,\"small\":1e-7}",
+      "sha": "a8b3abd8f224725f238f6ba12f6bcd97a3278f667b1876ad61556eaaf70a7ef5"
+    },
+    {
+      "src": "[0.30000000000000004,0,1e+21,-1e+21,5e-324]",
+      "canon": "[0.30000000000000004,0,1e+21,-1e+21,5e-324]",
+      "sha": "0b7bd6b088156d875d841d8a1c1c66f132f6f40c05d4c876373d1c000a1f8242"
+    },
+    {
+      "src": "{\"nested\":{\"deep\":{\"keys\":{\"b\":1,\"a\":2}}},\"arr\":[{\"z\":1,\"a\":2}]}",
+      "canon": "{\"arr\":[{\"a\":2,\"z\":1}],\"nested\":{\"deep\":{\"keys\":{\"a\":2,\"b\":1}}}}",
+      "sha": "8d202b86558fe95af3195800dc4cc9ce5c6d3d5f5e31787258d5df87adf65c98"
+    }
+  ]
+}

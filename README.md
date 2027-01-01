@@ -630,3 +630,20 @@ this tree (every command verified by execution during wave-69):
 - Pre-existing: [docs/COG-THESIS.md](docs/COG-THESIS.md) (the determinacy /
   transfer-gap hypothesis), `LEGIBILITY.md` (external audit layer),
   `ANTI-ENTROPY-LOG.md` (fault/fix receipts).
+
+---
+
+## Rust rebuild (`rust/`, branch `rust-rebuild`) — ADDITIVE, clearly marked
+
+A Rust rebuild of this lane lives under `rust/` (crates `exoj-core` 0.1.0 +
+`exoj` 0.2.0): zero external dependencies, `#![forbid(unsafe_code)]`, MSRV
+1.75. It is a BIT-EXACT port — the JS in this repo stays the oracle and the
+published package. The acceptance gate is `cargo test --test differential`
+against committed goldens in `rust/goldens/` (regenerable with
+`node rust/tools/extract_goldens.mjs`; CI diffs them against the live JS).
+
+    cd rust && cargo test --test differential   # 20/20 green at cf5a17b
+    cargo run --release --bin exoj -- bench     # Thor measurement harness
+
+Performance receipts + method: `fleet-handoff/reports/exoj-rust-build.md`
+(fleet handoff, not shipped in the crates). Nothing in the JS tree changed.

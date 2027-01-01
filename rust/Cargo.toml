@@ -1,0 +1,11 @@
+# exoj rust-rebuild workspace — zero external dependencies (house law).
+# The JS tree at the repo root stays the oracle; this workspace adds Rust
+# crates only. See rust/README for the differential-gate contract.
+[workspace]
+resolver = "2"
+members = ["crates/exoj-core", "crates/exoj"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

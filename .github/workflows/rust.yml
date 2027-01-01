@@ -1,0 +1,61 @@
+# Rust rebuild CI — the differential gate is the acceptance test. JS stays
+# the oracle: conformance-live regenerates the goldens and fails on drift.
+name: rust
+on:
+  push:
+    branches: [rust-rebuild, main]
+  pull_request:
+jobs:
+  differential:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.75
+        with:
+          components: clippy, rustfmt
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test --test differential
+  conformance-live:
+    # JS drift guard: regenerate the goldens with the pinned Node oracle and
+    # fail if the committed goldens differ (goldens are receipts, not wishes).
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          # pinned to the goldens GENERATOR's major (Thor, v24.22.2). Receipt:
+          # goldens VALUES regenerate byte-identical between node v22.23.4 and
+          # v24.22.2 on this box; the generator-version string itself lives in
+          # rust/goldens/PROVENANCE.json, which the drift diff below EXCLUDES
+          # (provenance is metadata, not compared identity).
+          node-version: 24
+      - run: node --test lab/gan.test.mjs lab/live-fallback.test.mjs lab/readme-pin.test.mjs
+      - run: node experiments/smoke_exoj.mjs
+      - run: node tools/spec_gate.mjs
+      - run: node rust/tools/extract_goldens.mjs
+      # drift gate: every goldens FILE must regenerate byte-identically;
+      # PROVENANCE.json (runner-dependent strings) is the only exclusion
+      - run: git diff --exit-code -- rust/goldens ':(exclude)rust/goldens/PROVENANCE.json'
+  msrv-stable:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --test differential
+  package-check:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.75
+      - run: cargo package --list -p exoj-core
+      - run: cargo package --list -p exoj

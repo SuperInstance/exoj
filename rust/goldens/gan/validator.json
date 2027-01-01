@@ -1,0 +1,63 @@
+{
+  "happy": {
+    "verdict": "COMPILED",
+    "codes": [],
+    "compileRefused": false
+  },
+  "spec_gate": {
+    "verdict": "INDETERMINATE",
+    "codes": [
+      "E_SXC_SPEC"
+    ],
+    "compileRefused": true
+  },
+  "conservation": {
+    "verdict": "INDETERMINATE",
+    "codes": [
+      "E_CONSERVATION"
+    ],
+    "compileRefused": true
+  },
+  "boundary": {
+    "verdict": "INDETERMINATE",
+    "codes": [
+      "E_BOUNDARY"
+    ],
+    "compileRefused": true
+  },
+  "boundary_die_unscarred": {
+    "verdict": "INDETERMINATE",
+    "codes": [
+      "E_BOUNDARY"
+    ],
+    "compileRefused": true
+  },
+  "boundary_die_scarred": {
+    "verdict": "COMPILED",
+    "codes": [],
+    "compileRefused": false
+  },
+  "homogenised": {
+    "verdict": "INDETERMINATE",
+    "codes": [
+      "E_HOMOGENISED"
+    ],
+    "compileRefused": true
+  },
+  "scars_tip_after": "8bf061ff142564df8c5b8fec71e74452927138d0e8d6b227d8e9501278b65a79",
+  "enforce2": {
+    "v": {
+      "verdict": "INDETERMINATE",
+      "codes": [
+        "E_CONSERVATION",
+        "E_BOUNDARY"
+      ],
+      "compileRefused": true
+    },
+    "kinds": [
+      "E_CONSERVATION",
+      "E_BOUNDARY"
+    ],
+    "tip": "36eb3a074594a0729104c462b6997d7e14187c6d4afe3d14b7d819b951538ae1"
+  }
+}

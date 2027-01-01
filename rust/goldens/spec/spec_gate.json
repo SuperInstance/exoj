@@ -1,0 +1,6 @@
+{
+  "note": "tools/spec_gate.mjs semantics: sha256 of spec/SPEC.md bytes must equal spec_sha.json.spec_sha (dialect spec-sha-v1)",
+  "spec_sha": "9bf3eb905f9d2c8444f5be2f04aa4d7cef61cbe64dc1948efca5b4d6395e9c84",
+  "live_sha": "9bf3eb905f9d2c8444f5be2f04aa4d7cef61cbe64dc1948efca5b4d6395e9c84",
+  "spec_bytes": 5275
+}
