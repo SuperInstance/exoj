@@ -15,14 +15,14 @@ const BENCH = {
     for (let i = 0; i < 100000; i++) {
       f.jevEmit((i % 7) - 3, ((i / 7) | 0) % 7 - 3, 0.75, 0.25, 0.5, { backend: 'bench' });
     }
-    return f.chain_tip.length;
+    return 100000;
   },
   field_emit_seed() {
     const f = new ExoJ('bench', 4, 'seed');
     for (let i = 0; i < 100000; i++) {
       f.jevEmit((i % 7) - 3, ((i / 7) | 0) % 7 - 3, 0.9, 0.8, 0.5, { backend: 'bench' });
     }
-    return f.stats.norms_fired;
+    return 100000;
   },
   chain_append() {
     const f = new ExoJ('bench', 1, 'ledger');

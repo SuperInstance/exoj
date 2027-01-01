@@ -268,10 +268,47 @@ fn write_canon(out: &mut String, v: &Value) {
 /// core.mjs chainHash(row, prevHash) = sha256(canonicalJSON([prev, rest]))
 /// where rest is the row minus its `row_hash` key.
 pub fn chain_hash(row: &Value, prev_hash: &str) -> String {
-    let rest = row.without_key("row_hash");
-    sha256_hex(
-        canonical_json(&Value::Arr(vec![Value::Str(prev_hash.to_string()), rest])).as_bytes(),
-    )
+    // sha256(canonicalJSON([prevHash, rest])) with rest = row minus row_hash.
+    // Buffered: one String, no intermediate Value clone (hot path: every emit).
+    let mut buf = String::with_capacity(512);
+    buf.push('[');
+    crate::value::write_json_string(&mut buf, prev_hash);
+    buf.push(',');
+    write_canon_skip_key(&mut buf, row, "row_hash");
+    buf.push(']');
+    sha256_hex(buf.as_bytes())
+}
+
+/// canonical_json writer that omits one top-level key (chainHash's row_hash
+/// skip). Identical bytes to canonical_json(&row.without_key(key)).
+fn write_canon_skip_key(out: &mut String, v: &Value, skip_top: &str) {
+    match v {
+        Value::Obj(entries) => {
+            let mut keys: Vec<&String> = entries
+                .iter()
+                .map(|(k, _)| k)
+                .filter(|k| k.as_str() != skip_top)
+                .collect();
+            keys.sort_by(|a, b| js_key_cmp(a, b));
+            out.push('{');
+            for (i, key) in keys.iter().enumerate() {
+                if i > 0 {
+                    out.push(',');
+                }
+                crate::value::write_json_string(out, key);
+                out.push(':');
+                let val = entries
+                    .iter()
+                    .rev()
+                    .find(|(k, _)| k == *key)
+                    .map(|(_, v)| v)
+                    .unwrap();
+                write_canon(out, val);
+            }
+            out.push('}');
+        }
+        other => write_canon(out, other),
+    }
 }
 
 /// sha256Hex(s) — the family digest over UTF-8 bytes (node crypto default).

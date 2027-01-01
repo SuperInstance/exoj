@@ -4,7 +4,7 @@
 // and the save shell. Every float operation mirrors the JS source order; JS
 // is the oracle (`rust/goldens/core/*`).
 
-use crate::canon::{chain_hash, r4, sha256_hex_str, EXOJ_GENESIS};
+use crate::canon::{chain_hash, r4, EXOJ_GENESIS};
 use crate::hex::{lattice_count, lattice_keys};
 use crate::value::{int, num, obj, s, Value};
 
@@ -209,11 +209,16 @@ pub struct Field {
     a_sum: Vec<f64>,
     touched: Vec<i64>,
     n_writes: Vec<i64>,
-    frags: Vec<Vec<String>>,
+    // first-8-hex fragment identities stored as their 4 digest bytes (u32 BE);
+    // rendered back to hex on save/quilt (cold paths)
+    frags: Vec<Vec<u32>>,
     programs: Vec<Vec<ProgramEntry>>,
     seq: i64,
-    deformations: Vec<Value>,
-    observations: Vec<Value>,
+    // chain indices of deform/observe rows (JS shares ONE object between
+    // this.deformations and this.chain — indices reproduce that identity
+    // without per-emit clones)
+    deformations: Vec<usize>,
+    observations: Vec<usize>,
     // observers: insertion-ordered map name -> { seq, wall }
     observers: Vec<(String, i64, Option<u64>)>,
     chain: Vec<Value>,
@@ -316,11 +321,12 @@ impl Field {
     pub fn chain(&self) -> &[Value] {
         &self.chain
     }
-    pub fn deformations(&self) -> &[Value] {
-        &self.deformations
+    /// Deform/observe event rows (shared with the chain, JS object identity).
+    pub fn deformations(&self) -> Vec<&Value> {
+        self.deformations.iter().map(|&i| &self.chain[i]).collect()
     }
-    pub fn observations(&self) -> &[Value] {
-        &self.observations
+    pub fn observations(&self) -> Vec<&Value> {
+        self.observations.iter().map(|&i| &self.chain[i]).collect()
     }
     pub fn stats(&self) -> &Stats {
         &self.stats
@@ -414,14 +420,13 @@ impl Field {
         self.n_writes[i] += 1;
     }
 
-    fn push(&mut self, mut row: Value) -> Value {
+    fn push(&mut self, mut row: Value) {
         let h = chain_hash(&row, &self.tip);
-        self.tip = h.clone();
+        self.tip = h;
         if let Value::Obj(entries) = &mut row {
-            entries.push(("row_hash".to_string(), Value::Str(h)));
+            entries.push(("row_hash".to_string(), Value::Str(self.tip.clone())));
         }
-        self.chain.push(row.clone());
-        row
+        self.chain.push(row);
     }
 
     /// The seed's silent field-wide norm (verbatim semantics + float order).
@@ -491,7 +496,7 @@ impl Field {
         eta: f64,
         delta: f64,
         opts: &EmitOpts,
-    ) -> Value {
+    ) -> &Value {
         let (q, r) = self.fold(q, r); // seed compat: off-lattice folds to origin
         let i = self.index(q, r).expect("origin always on the lattice");
         let a = self.amps(i);
@@ -530,7 +535,8 @@ impl Field {
                         s("write refused at the boundary; ledger unchanged; refusal counted"),
                     ),
                 ]);
-                return self.push(row);
+                self.push(row);
+                return self.chain.last().unwrap();
             }
         }
 
@@ -543,13 +549,17 @@ impl Field {
         if self.touched[i] < 1 {
             self.touched[i] = 1; // Math.max(cell.touched, 1)
         }
-        let frag = sha256_hex_str(&format!(
-            "{}|{}|{}|{}|{}",
-            self.name, q, r, self.seq, opts.backend
-        ))[..8]
-            .to_string();
+        let frag_digest = crate::sha256::sha256(
+            format!("{}|{}|{}|{}|{}", self.name, q, r, self.seq, opts.backend).as_bytes(),
+        );
+        let frag = u32::from_be_bytes([
+            frag_digest[0],
+            frag_digest[1],
+            frag_digest[2],
+            frag_digest[3],
+        ]);
         if !self.frags[i].contains(&frag) {
-            self.frags[i].push(frag.clone());
+            self.frags[i].push(frag);
         }
         if let Some(p) = opts.program {
             self.programs[i].push(ProgramEntry::Str(p.to_string()));
@@ -576,9 +586,10 @@ impl Field {
             ("cell_\u{3a3}_pre", num(pre_sigma)),
         ]);
         // JS pushes the SAME object then _push adds row_hash: the recorded
-        // deformation rows carry their row_hash
-        let row = self.push(ev);
-        self.deformations.push(row.clone());
+        // deformation rows carry their row_hash (indices = shared identity)
+        let deform_at = self.chain.len();
+        self.push(ev);
+        self.deformations.push(deform_at);
         if self.policy == Policy::Seed {
             // the reference renormalises AFTER EVERY emit, silently, field-wide
             self.collateral_snapshot(i);
@@ -587,11 +598,11 @@ impl Field {
             self.stats.collateral_mutations += cm;
             self.stats.collateral_mass += mm;
         }
-        row
+        self.chain.last().unwrap()
     }
 
     /// Observation: the ONLY collapse, explicit and recorded.
-    pub fn observe(&mut self, q: i32, r: i32, definite: f64) -> Value {
+    pub fn observe(&mut self, q: i32, r: i32, definite: f64) -> &Value {
         let (q, r) = self.fold(q, r);
         let i = self.index(q, r).expect("origin always on the lattice");
         let old_prob = self.prob_mass[i];
@@ -607,9 +618,10 @@ impl Field {
             ("definite_\u{394}", num(definite)),
             ("prev_prob", num(old_prob)),
         ]);
-        let row = self.push(obs);
-        self.observations.push(row.clone());
-        row
+        let at = self.chain.len();
+        self.push(obs);
+        self.observations.push(at);
+        self.chain.last().unwrap()
     }
 
     /// Register an observer (JS `attend`). `wall_ms`: Some to reproduce a saved
@@ -641,7 +653,7 @@ impl Field {
     /// Attach a temporal program (core.mjs attachProgram). `spec` is the raw
     /// JS spec object: { id, kind: 'every', period, start?, action? } or
     /// { id, kind: 'at', at, action? }.
-    pub fn attach_program(&mut self, q: i32, r: i32, spec: &Value) -> Value {
+    pub fn attach_program(&mut self, q: i32, r: i32, spec: &Value) -> &Value {
         let (q, r) = self.fold(q, r);
         let i = self.index(q, r).expect("origin always on the lattice");
         let id = spec
@@ -688,7 +700,8 @@ impl Field {
             ("program", s(&full.id)),
             ("spec", snapshot),
         ]);
-        self.push(row)
+        self.push(row);
+        self.chain.last().unwrap()
     }
 
     /// Advance the logical clock: programs fire in cell (lattice) order,
@@ -928,8 +941,7 @@ impl Field {
                 .rev()
                 .take(4)
                 .rev()
-                .cloned()
-                .map(Value::Str)
+                .map(|f| Value::Str(format!("{f:08x}")))
                 .collect();
             let progs: Vec<Value> = self.programs[i]
                 .iter()
@@ -982,7 +994,12 @@ impl Field {
                 ("strength", num(self.strength[i])),
                 (
                     "frags",
-                    Value::Arr(self.frags[i].iter().cloned().map(Value::Str).collect()),
+                    Value::Arr(
+                        self.frags[i]
+                            .iter()
+                            .map(|f| Value::Str(format!("{f:08x}")))
+                            .collect(),
+                    ),
                 ),
                 ("programs", Value::Arr(progs)),
                 ("touched", int(self.touched[i])),
@@ -1021,8 +1038,24 @@ impl Field {
             ("sense", self.sense()),
             ("quilt", self.quilt_snapshot()),
             ("cells_raw", Value::Arr(cells_raw)),
-            ("deformations", Value::Arr(self.deformations.clone())),
-            ("observations", Value::Arr(self.observations.clone())),
+            (
+                "deformations",
+                Value::Arr(
+                    self.deformations
+                        .iter()
+                        .map(|&i| self.chain[i].clone())
+                        .collect(),
+                ),
+            ),
+            (
+                "observations",
+                Value::Arr(
+                    self.observations
+                        .iter()
+                        .map(|&i| self.chain[i].clone())
+                        .collect(),
+                ),
+            ),
             ("observers", Value::Obj(observers)),
             ("stats", self.stats.to_value()),
             ("chain", Value::Arr(self.chain.clone())),
@@ -1127,7 +1160,7 @@ impl Field {
                 if let Some(frags) = raw.get("frags").and_then(|x| x.as_arr()) {
                     field.frags[i] = frags
                         .iter()
-                        .filter_map(|f| f.as_str().map(|f| f.to_string()))
+                        .filter_map(|f| f.as_str().and_then(|s| u32::from_str_radix(s, 16).ok()))
                         .collect();
                 }
                 if let Some(progs) = raw.get("programs").and_then(|x| x.as_arr()) {
@@ -1145,16 +1178,39 @@ impl Field {
                 }
             }
         }
-        field.deformations = state
-            .get("deformations")
+        field.chain = state
+            .get("chain")
             .and_then(|x| x.as_arr())
             .map(<[Value]>::to_vec)
             .unwrap_or_default();
-        field.observations = state
-            .get("observations")
-            .and_then(|x| x.as_arr())
-            .map(<[Value]>::to_vec)
-            .unwrap_or_default();
+        // map loaded deform/observe arrays back onto chain positions by row
+        // identity (row_hash): save() stored the same shared JS objects
+        let by_hash: std::collections::HashMap<String, usize> = field
+            .chain
+            .iter()
+            .enumerate()
+            .filter_map(|(idx, row)| {
+                row.get("row_hash")
+                    .and_then(|x| x.as_str())
+                    .map(|h| (h.to_string(), idx))
+            })
+            .collect();
+        let map_idx = |arr: Option<&Value>| -> Vec<usize> {
+            arr.and_then(|x| x.as_arr())
+                .map(|rows| {
+                    rows.iter()
+                        .filter_map(|row| {
+                            row.get("row_hash")
+                                .and_then(|x| x.as_str())
+                                .and_then(|h| by_hash.get(h))
+                                .copied()
+                        })
+                        .collect()
+                })
+                .unwrap_or_default()
+        };
+        field.deformations = map_idx(state.get("deformations"));
+        field.observations = map_idx(state.get("observations"));
         if let Some(Value::Obj(entries)) = state.get("observers") {
             field.observers = entries
                 .iter()
@@ -1190,11 +1246,6 @@ impl Field {
                     .unwrap_or(0.0),
             };
         }
-        field.chain = state
-            .get("chain")
-            .and_then(|x| x.as_arr())
-            .map(<[Value]>::to_vec)
-            .unwrap_or_default();
         field.tip = state
             .get("chain_tip")
             .and_then(|x| x.as_str())
@@ -1232,8 +1283,11 @@ impl<'a> CellView<'a> {
     pub fn strength(&self) -> f64 {
         self.f.strength[self.i]
     }
-    pub fn frags(&self) -> &[String] {
-        &self.f.frags[self.i]
+    pub fn frags(&self) -> Vec<String> {
+        self.f.frags[self.i]
+            .iter()
+            .map(|f| format!("{f:08x}"))
+            .collect()
     }
     pub fn n(&self) -> i64 {
         self.f.n_writes[self.i]

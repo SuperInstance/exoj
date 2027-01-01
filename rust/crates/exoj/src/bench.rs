@@ -3,7 +3,7 @@
 // rust/tools/bench_js.mjs on the same box before any Rust number is claimed.
 
 use exoj_core::field::EmitOpts;
-use exoj_core::{Field, Policy, WallPolicy};
+use exoj_core::{Field, Policy};
 use std::time::Instant;
 
 pub fn run(args: &[String]) {
@@ -66,8 +66,8 @@ fn bench_field_emit_ledger() -> u64 {
             },
         );
     }
-    let t = field.chain_tip().len() as u64;
-    t.max(1) // force work
+    let _ = field.chain_tip();
+    n
 }
 
 // field_emit_seed: 1e5 emits seed policy (norm fires) (pre-reg >=8x)
@@ -91,7 +91,8 @@ fn bench_field_emit_seed() -> u64 {
             },
         );
     }
-    field.stats().norms_fired.max(1) as u64
+    let _ = field.stats();
+    n
 }
 
 // chain_append: 1e5 chain hashes of typical deform rows (pre-reg >=4x)
@@ -139,13 +140,23 @@ fn bench_sense() -> u64 {
 
 // atlas_sweep: the full committed sweep replay (pre-reg >=5x; wall time ms)
 fn bench_atlas_sweep() -> u64 {
-    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+    // parity with the JS harness: full sweepDir incl. writing sweep_field.json
+    // and gate-map.json (pinned walls, injected date)
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("..")
+        .join("..")
+        .join("..");
+    let walls = [
+        ("keeper", 1791097167600u64),
+        ("jev-sweep", 1791097167601u64),
+    ];
     let opts = crate::atlas::SweepOpts {
         date: "1970-01-01T00:00:00Z",
-        walls: None,
+        walls: Some(&walls[..]),
     };
-    let out = crate::atlas::sweep(&root.join("atlas-data").join("parts"), &opts).expect("sweep");
-    let _ = out.field.save_json(WallPolicy::Deterministic);
+    let out_dir = std::env::temp_dir().join("exoj-bench-rs");
+    crate::atlas::sweep_write(&root.join("atlas-data").join("parts"), &out_dir, &opts)
+        .expect("sweep");
     1
 }
 
