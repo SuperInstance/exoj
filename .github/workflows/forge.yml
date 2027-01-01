@@ -1,5 +1,8 @@
 name: forge
 on: [push, workflow_dispatch]
+permissions:
+  contents: read
+
 jobs:
   forge:
     uses: SuperInstance/quilt-forge/.github/workflows/forge.yml@v0
