@@ -1,6 +1,6 @@
 {
   "name": "@superinstance/exoj",
-  "version": "0.1.1",
+  "version": "0.1.3",
   "type": "module",
   "description": "ExoJ core: cells on a hex lattice carrying soft gamma/eta/Delta amplitudes, JEV soft deformations, and content-addressed (sha256-chained) proof objects. Quilt is the projection.",
   "main": "./core.mjs",
@@ -13,6 +13,8 @@
     "receipts.mjs",
     "selflocal.mjs",
     "smoke.mjs",
+    "atlas.mjs",
+    "atlas-data",
     "experiments",
     "lab",
     "README.md",
