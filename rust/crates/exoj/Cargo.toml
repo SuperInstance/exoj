@@ -8,7 +8,7 @@ description = "ExoJ Rust rebuild: field + receipts chain (EXOJ-RECEIPTS-GENESIS)
 repository = "https://github.com/SuperInstance/exoj"
 readme = "README.md"
 keywords = ["hash-chain", "determinism", "sha256", "gan", "audit"]
-categories = ["algorithms", "data-structures", "cryptography::cryptographic-hashes"]
+categories = ["algorithms", "data-structures", "cryptography"]
 # the differential gate reads rust/goldens/ (repo artifacts, not crate data):
 # it runs in the checkout, never from the publish tarball
 exclude = ["tests/differential.rs"]

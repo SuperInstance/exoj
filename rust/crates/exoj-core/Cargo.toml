@@ -8,6 +8,6 @@ description = "Shared substrate for the exoj family: canonical JSON in the ECMAS
 repository = "https://github.com/SuperInstance/exoj"
 readme = "README.md"
 keywords = ["canonical-json", "sha256", "hex-grid", "determinism", "hash-chain"]
-categories = ["algorithms", "data-structures", "cryptography::cryptographic-hashes"]
+categories = ["algorithms", "data-structures", "cryptography"]
 
 [dependencies]
