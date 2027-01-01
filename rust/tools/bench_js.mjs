@@ -54,7 +54,9 @@ const BENCH = {
 
 for (const [name, f] of Object.entries(BENCH)) {
   if (which !== 'all' && which !== name) continue;
-  const reps = name === 'sense_61' ? { warm: 1, meas: 3 } : { warm: 3, meas: 11 };
+  // rep caps keep every burst <= 90 s on a shared box (disclosed in the
+  // report): sense_61 and chain_append are the two slow JS workloads
+  const reps = name === 'sense_61' || name === 'chain_append' ? { warm: 1, meas: 3 } : { warm: 3, meas: 11 };
   for (let i = 0; i < reps.warm; i++) f();
   const samples = [];
   let iters = 0;

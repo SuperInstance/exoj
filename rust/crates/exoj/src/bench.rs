@@ -19,13 +19,18 @@ pub fn run(args: &[String]) {
 
 type BenchFn = fn() -> u64;
 
-static BENCHES: [(&str, BenchFn); 6] = [
+static BENCHES: [(&str, BenchFn); 7] = [
     ("field_emit_ledger", bench_field_emit_ledger),
     ("field_emit_seed", bench_field_emit_seed),
     ("chain_append", bench_chain_append),
     ("sense_61", bench_sense),
     ("atlas_sweep", bench_atlas_sweep),
     ("gan_step", bench_gan_step),
+    // DIAGNOSTIC (not in the preregistered §4.1 set): the sha256 floor —
+    // scalar in-crate sha (fleet-cell vendored, forbid(unsafe_code)) over a
+    // typical 256-byte canonical row. Node's createHash(...).digest('hex')
+    // measured separately with rust/tools/sha_diag.mjs.
+    ("sha256_256B_diag", bench_sha_diag),
 ];
 
 fn bench(f: fn() -> u64) -> (f64, u64) {
@@ -174,4 +179,17 @@ fn bench_gan_step() -> u64 {
         println!("impossible");
     }
     n
+}
+
+fn bench_sha_diag() -> u64 {
+    let data = vec![b'x'; 256];
+    let mut acc = 0u8;
+    for _ in 0..1000 {
+        let d = exoj_core::sha256::sha256(&data);
+        acc ^= d[0];
+    }
+    if acc == 0xAB && data.is_empty() {
+        println!("impossible");
+    }
+    1000
 }
