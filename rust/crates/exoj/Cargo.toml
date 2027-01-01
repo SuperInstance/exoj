@@ -1,0 +1,14 @@
+[package]
+name = "exoj"
+version = "0.2.0"
+edition = "2021"
+rust-version = "1.75"
+license = "MIT"
+description = "ExoJ Rust rebuild: field + receipts chain (EXOJ-RECEIPTS-GENESIS), the wave-66 atlas gate sweep kit with an injectable clock, the wave-69 unit-table GAN with sxc1 envelopes (float ban), and the spec gate. Bit-exact port of @superinstance/exoj 0.1.x with the JS kept in-repo as the oracle; the acceptance gate is `cargo test --test differential` against committed goldens."
+repository = "https://github.com/SuperInstance/exoj"
+readme = "README.md"
+keywords = ["hash-chain", "determinism", "sha256", "gan", "audit"]
+categories = ["algorithms", "data-structures", "cryptography::cryptographic-hashes"]
+
+[dependencies]
+exoj-core = { path = "../exoj-core", version = "0.1.0" }

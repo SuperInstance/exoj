@@ -1,0 +1,13 @@
+[package]
+name = "exoj-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+license = "MIT"
+description = "Shared substrate for the exoj family: canonical JSON in the ECMAScript dialect (Number::toString, Math.round half-up), SHA-256 (FIPS 180-4, vendored), mulberry32 / FNV-1a 32+64 / LCG streams, axial hex geometry, and the ExoJ soft-amplitude hex field with the four conservation policies (seed / deferred / ledger / refuse) and its sha256 content-addressed chain. Rust rebuild of @superinstance/exoj with the JS kept as the bit-exact oracle."
+repository = "https://github.com/SuperInstance/exoj"
+readme = "README.md"
+keywords = ["canonical-json", "sha256", "hex-grid", "determinism", "hash-chain"]
+categories = ["algorithms", "data-structures", "cryptography::cryptographic-hashes"]
+
+[dependencies]

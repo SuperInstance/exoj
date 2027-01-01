@@ -1,0 +1,292 @@
+[
+  {
+    "label": "seed_norm",
+    "tip": "331264a3dabb495ec57bcccf063c2a3559b0a401a5b92130533bed9a4ed7ab17",
+    "sense": {
+      "γ": 0.20502923976608187,
+      "η": 0.7016374269005848,
+      "Δ": 0.5,
+      "Σ": 0.9066666666666667,
+      "Σ_normed": 0.9066666666666667,
+      "max_cell_Σ": 1.1228070175438596,
+      "active": 3,
+      "zone": 1,
+      "prob_open": 1,
+      "deformations": 3,
+      "observations": 0,
+      "observers": [],
+      "policy": "seed",
+      "chain_tip": "331264a3dabb495ec57bcccf063c2a3559b0a401a5b92130533bed9a4ed7ab17",
+      "norms_fired": 2,
+      "refusals": 0
+    },
+    "stats": {
+      "norms_fired": 2,
+      "shaved_mass": 0.4000000000000006,
+      "collateral_mutations": 1,
+      "collateral_mass": 0.12280701754385973,
+      "refusals": 0,
+      "refused_mass": 0
+    },
+    "quilt": [
+      {
+        "q": -1,
+        "r": 1,
+        "γ": 0.08,
+        "η": 0.64,
+        "Δ": 0.54,
+        "str": 0.2,
+        "prob": 1,
+        "frags": [
+          "0df64b42"
+        ],
+        "programs": [],
+        "touched": 1
+      },
+      {
+        "q": 0,
+        "r": 0,
+        "γ": 0.2193,
+        "η": 0.6579,
+        "Δ": 0.5,
+        "str": 0.7,
+        "prob": 1,
+        "frags": [
+          "20e98c56"
+        ],
+        "programs": [],
+        "touched": 1
+      },
+      {
+        "q": 1,
+        "r": 0,
+        "γ": 0.3158,
+        "η": 0.807,
+        "Δ": 0.46,
+        "str": 0.9,
+        "prob": 1,
+        "frags": [
+          "d4d36581"
+        ],
+        "programs": [],
+        "touched": 1
+      }
+    ]
+  },
+  {
+    "label": "deferred",
+    "tip": "9b2a86f30140316d563c145a868a3e9636546f1eea44375c9b1d7b5b841aae3c",
+    "sense": {
+      "γ": 0.36000000000000004,
+      "η": 0.8,
+      "Δ": 0.55,
+      "Σ": 1.1600000000000001,
+      "Σ_normed": 1,
+      "max_cell_Σ": 1.1600000000000001,
+      "active": 1,
+      "zone": 1,
+      "prob_open": 0,
+      "deformations": 1,
+      "observations": 1,
+      "observers": [],
+      "policy": "deferred",
+      "chain_tip": "9b2a86f30140316d563c145a868a3e9636546f1eea44375c9b1d7b5b841aae3c",
+      "norms_fired": 0,
+      "refusals": 0
+    },
+    "cells": {
+      "0,0": {
+        "prob": 0,
+        "gamma": 0.36000000000000004
+      },
+      "1,0": {
+        "prob": 1
+      }
+    }
+  },
+  {
+    "label": "ledger_order_swap",
+    "tip": "0b81f2a15a6bbb3da03d356120a797a701e19ad60c14b4062494e236ae472eb2",
+    "tip_swapped": "fff0e39b5d4f170475b7480215866bb43bd78d3263c2f1c64eb467beed7fbe93",
+    "sense": {
+      "γ": 0.5666666666666667,
+      "η": 0.36666666666666664,
+      "Δ": 0.4666666666666667,
+      "Σ": 0.9333333333333333,
+      "Σ_normed": 0.9333333333333333,
+      "max_cell_Σ": 1,
+      "active": 2,
+      "zone": 1,
+      "prob_open": 1,
+      "deformations": 4,
+      "observations": 0,
+      "observers": [],
+      "policy": "ledger",
+      "chain_tip": "0b81f2a15a6bbb3da03d356120a797a701e19ad60c14b4062494e236ae472eb2",
+      "norms_fired": 0,
+      "refusals": 0
+    },
+    "sense_swapped": {
+      "γ": 0.5666666666666667,
+      "η": 0.36666666666666664,
+      "Δ": 0.4666666666666667,
+      "Σ": 0.9333333333333333,
+      "Σ_normed": 0.9333333333333333,
+      "max_cell_Σ": 1,
+      "active": 2,
+      "zone": 1,
+      "prob_open": 1,
+      "deformations": 4,
+      "observations": 0,
+      "observers": [],
+      "policy": "ledger",
+      "chain_tip": "fff0e39b5d4f170475b7480215866bb43bd78d3263c2f1c64eb467beed7fbe93",
+      "norms_fired": 0,
+      "refusals": 0
+    },
+    "cell0": {
+      "q": 0,
+      "r": 0,
+      "gamma": 0,
+      "eta": 1,
+      "delta": 0.5,
+      "delta_override": null,
+      "strength": 0.85,
+      "frags": [
+        "f1175637",
+        "e4d0181e",
+        "64cae246"
+      ],
+      "programs": [],
+      "touched": 3,
+      "prob_mass": 1,
+      "G": 0.7600000000000001,
+      "E": 0.28,
+      "D": 0.52,
+      "aSum": 1.2000000000000002,
+      "n": 3
+    },
+    "frag": "f1175637"
+  },
+  {
+    "label": "refuse",
+    "tip": "7ed3da76f5270ed1752a95dc96bb76d2d77f4b70cdef6e3e8a775dadc3d950e6",
+    "stats": {
+      "norms_fired": 0,
+      "shaved_mass": 0,
+      "collateral_mutations": 0,
+      "collateral_mass": 0,
+      "refusals": 1,
+      "refused_mass": 1.4
+    },
+    "sense": {
+      "γ": 0.04000000000000001,
+      "η": 0.64,
+      "Δ": 0.5,
+      "Σ": 0.68,
+      "Σ_normed": 0.68,
+      "max_cell_Σ": 0.68,
+      "active": 1,
+      "zone": 1,
+      "prob_open": 1,
+      "deformations": 1,
+      "observations": 0,
+      "observers": [],
+      "policy": "refuse",
+      "chain_tip": "7ed3da76f5270ed1752a95dc96bb76d2d77f4b70cdef6e3e8a775dadc3d950e6",
+      "norms_fired": 0,
+      "refusals": 1
+    },
+    "refused_cell_untouched": true,
+    "chain_kinds": [
+      "refuse",
+      "deform"
+    ],
+    "cell_prob_masses": [
+      [
+        0,
+        0,
+        "1"
+      ]
+    ]
+  },
+  {
+    "label": "refuse_boundary",
+    "probes": [
+      {
+        "accepted": false,
+        "would": 1.000000000006
+      },
+      {
+        "accepted": false,
+        "would": 1.000000000002
+      },
+      {
+        "accepted": true
+      },
+      {
+        "accepted": true
+      }
+    ]
+  },
+  {
+    "label": "programs",
+    "fired": [
+      {
+        "program": "p1",
+        "q": 0,
+        "r": 0,
+        "t": 3
+      },
+      {
+        "program": "p1",
+        "q": 0,
+        "r": 0,
+        "t": 6
+      },
+      {
+        "program": "p1",
+        "q": 0,
+        "r": 0,
+        "t": 9
+      }
+    ],
+    "tip": "6d035e220372ea82d0500b681f7a848ede0775db378c84d88121f6686be83478",
+    "chain_kinds": [
+      "deform",
+      "program_attach",
+      "program_attach",
+      "deform",
+      "deform",
+      "deform"
+    ]
+  },
+  {
+    "label": "save_load",
+    "tip": "1c5e04edb6fcb3d9c41d9e1b8c19f289c2a7e4511f53afc848a7b3a8f102560e",
+    "roundtrip_ok": true,
+    "shell_sha": "6dc4e8451f96c90567e3e04897179af5bd9b2912c7a9171f6fce1b646c24d6d4",
+    "shell_bytes": 10511,
+    "sense": {
+      "γ": 0.17,
+      "η": 0.8300000000000002,
+      "Δ": 0.4733333333333334,
+      "Σ": 1.0000000000000002,
+      "Σ_normed": 1,
+      "max_cell_Σ": 1.0000000000000002,
+      "active": 6,
+      "zone": 1,
+      "prob_open": 1,
+      "deformations": 8,
+      "observations": 0,
+      "observers": [
+        "a",
+        "b"
+      ],
+      "policy": "ledger",
+      "chain_tip": "1c5e04edb6fcb3d9c41d9e1b8c19f289c2a7e4511f53afc848a7b3a8f102560e",
+      "norms_fired": 0,
+      "refusals": 0
+    }
+  }
+]

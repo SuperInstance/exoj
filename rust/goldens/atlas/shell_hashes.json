@@ -1,0 +1,19 @@
+{
+  "note": "sweep_field bytes: stripped drops observers.*.wall; pinned injects the committed artifact walls (1791097167600/601). committed_* = sha of the repo artifact-of-record bytes.",
+  "stripped_sha": "e004498a3f89f5e81bde701591592ba5f8aa7b0bcac3ceaaa9b0e1f1f5535549",
+  "stripped_bytes": 434551,
+  "pinned_wall_sha": "2ee1a4667b9c37ee304adbd9a71cb018484fd67ae15334ca50f10dfbdb7bad85",
+  "pinned_wall_bytes": 434609,
+  "committed_file_sha": "2ee1a4667b9c37ee304adbd9a71cb018484fd67ae15334ca50f10dfbdb7bad85",
+  "committed_file_bytes": 438772,
+  "walls": {
+    "keeper": {
+      "seq": 0,
+      "wall": 1791097167600
+    },
+    "jev-sweep": {
+      "seq": 0,
+      "wall": 1791097167601
+    }
+  }
+}
