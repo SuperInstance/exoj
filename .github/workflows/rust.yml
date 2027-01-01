@@ -5,6 +5,9 @@ on:
   push:
     branches: [rust-rebuild, main]
   pull_request:
+permissions:
+  contents: read
+
 jobs:
   differential:
     runs-on: ubuntu-24.04
